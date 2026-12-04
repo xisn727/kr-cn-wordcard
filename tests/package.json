@@ -1,0 +1,12 @@
+﻿{
+  "name": "kr-cn-wordcard-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "韩中单词卡 功能自测 / 한중 단어 카드 기능 테스트",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}

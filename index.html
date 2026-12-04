@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>韩中单词卡 / 한중 단어 카드</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- 상단 / 顶部 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">한</span>
+      <div class="brand-text">
+        <h1>韩中单词卡 <span class="slash">/</span> <span class="kr">한중 단어 카드</span></h1>
+        <p>每天十分钟，记住生活常用词 <span class="slash">/</span> <span class="kr">하루 10분, 생활 단어 암기</span></p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-screen="home">首页 <span class="kr">홈</span></button>
+      <button class="tab" data-screen="study">学习 <span class="kr">학습</span></button>
+      <button class="tab" data-screen="quiz">测验 <span class="kr">퀴즈</span></button>
+      <button class="tab" data-screen="stats">统计 <span class="kr">통계</span></button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ================= 홈 / 首页 ================= -->
+    <section id="screen-home" class="screen active">
+      <div class="hero">
+        <h2>今天也来背十个词吧 <span class="kr">/ 오늘도 열 단어 외워 볼까요?</span></h2>
+        <p class="muted">
+          认识的点「表示认识」，不认识的点「表示不认识」，系统会自动帮你安排复习。
+          <span class="kr">아는 단어는 「알아요」, 모르는 단어는 「몰라요」를 누르면 복습 일정이 자동으로 잡힙니다.</span>
+        </p>
+        <div class="hero-actions">
+          <button class="btn primary" data-goto="study">开始学习 <span class="kr">학습 시작</span></button>
+          <button class="btn ghost" data-goto="quiz">直接测验 <span class="kr">바로 퀴즈</span></button>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="stat-card">
+          <span class="stat-label">今日已学 <span class="kr">오늘 학습</span></span>
+          <strong id="home-today">0</strong>
+          <span class="stat-unit">个 / 개</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">累计掌握 <span class="kr">누적 암기</span></span>
+          <strong id="home-known">0</strong>
+          <span class="stat-unit">个 / 개</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">连续学习 <span class="kr">연속 학습</span></span>
+          <strong id="home-streak">0</strong>
+          <span class="stat-unit">天 / 일</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">总正确率 <span class="kr">전체 정답률</span></span>
+          <strong id="home-accuracy">—</strong>
+          <span class="stat-unit">%</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">使用说明 <span class="kr">사용 방법</span></h3>
+        <ol class="steps">
+          <li><b>学习 / 학습</b> — 翻转卡片，看韩文猜中文，再点「认识」或「不认识」。<span class="kr">카드를 뒤집어 뜻을 확인하고 아는지 모르는지 표시하세요.</span></li>
+          <li><b>测验 / 퀴즈</b> — 看中文，从四个韩语选项里选出正确答案。<span class="kr">중국어를 보고 알맞은 한국어를 고르세요.</span></li>
+          <li><b>统计 / 통계</b> — 查看正确率和最近七天的学习量。<span class="kr">정답률과 최근 7일 학습량을 확인하세요.</span></li>
+        </ol>
+        <p class="muted small">所有记录只保存在你自己的浏览器里，不会上传到任何服务器。<span class="kr">모든 기록은 브라우저에만 저장되며 서버로 전송되지 않습니다.</span></p>
+      </div>
+    </section>
+
+    <!-- ================= 학습 / 学习 ================= -->
+    <section id="screen-study" class="screen">
+      <div class="bar">
+        <span class="progress-text">进度 <span class="kr">진행</span>：<b id="study-progress">0 / 0</b></span>
+        <button class="btn tiny ghost" id="study-shuffle">重新打乱 <span class="kr">다시 섞기</span></button>
+      </div>
+
+      <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="翻转卡片 / 카드 뒤집기">
+        <div class="flashcard-inner">
+          <div class="face front">
+            <span class="face-tag">韩语 <span class="kr">한국어</span></span>
+            <h2 id="card-ko">—</h2>
+            <span class="hint">点击卡片查看中文 <span class="kr">카드를 눌러 뜻 보기</span></span>
+          </div>
+          <div class="face back">
+            <span class="face-tag">中文 <span class="kr">중국어</span></span>
+            <h2 id="card-zh">—</h2>
+            <p class="roman" id="card-rom">—</p>
+            <span class="hint">点击卡片翻回韩语 <span class="kr">카드를 눌러 다시 보기</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="study-actions">
+        <button class="btn danger" id="btn-unknown">不认识 <span class="kr">몰라요</span></button>
+        <button class="btn success" id="btn-known">认识 <span class="kr">알아요</span></button>
+      </div>
+      <p class="muted small center" id="study-done" hidden>这一轮学完了！<span class="kr">이번 회차를 모두 마쳤습니다!</span></p>
+    </section>
+
+    <!-- ================= 퀴즈 / 测验 ================= -->
+    <section id="screen-quiz" class="screen">
+      <div class="bar">
+        <span class="progress-text">第 <b id="quiz-index">1</b> 题 / 총 <b id="quiz-total">10</b> 题</span>
+        <span class="score">得分 <span class="kr">점수</span>：<b id="quiz-score">0</b></span>
+      </div>
+
+      <div class="panel quiz-panel">
+        <p class="quiz-ask">下面这个中文，用韩语怎么说？<span class="kr">다음 중국어를 한국어로 어떻게 말할까요?</span></p>
+        <h2 class="quiz-word" id="quiz-word">—</h2>
+        <div class="options" id="quiz-options"></div>
+        <p class="feedback" id="quiz-feedback"></p>
+        <div class="quiz-actions">
+          <button class="btn primary" id="quiz-next" disabled>下一题 <span class="kr">다음 문제</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 통계 / 统计 ================= -->
+    <section id="screen-stats" class="screen">
+      <div class="stats-grid">
+        <div class="panel ring-panel">
+          <h3 class="panel-title">正确率 <span class="kr">정답률</span></h3>
+          <svg viewBox="0 0 120 120" class="ring">
+            <circle cx="60" cy="60" r="52" class="ring-bg" />
+            <circle cx="60" cy="60" r="52" class="ring-fg" id="ring-fg" />
+          </svg>
+          <p class="ring-value" id="ring-value">—</p>
+          <p class="muted small center">基于所有已作答的题目 <span class="kr">지금까지 푼 문제 기준</span></p>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">最近七天学习量 <span class="kr">최근 7일 학습량</span></h3>
+          <div class="chart" id="chart-7"></div>
+          <div class="legend">
+            <span class="dot known"></span> 认识 <span class="kr">알아요</span>
+            <span class="dot unknown"></span> 不认识 <span class="kr">몰라요</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">学习记录 <span class="kr">학습 기록</span></h3>
+          <button class="btn tiny danger-ghost" id="btn-reset">清空记录 <span class="kr">기록 삭제</span></button>
+        </div>
+        <table class="table">
+          <thead>
+            <tr><th>日期 <span class="kr">날짜</span></th><th>认识 <span class="kr">알아요</span></th><th>不认识 <span class="kr">몰라요</span></th><th>正确率 <span class="kr">정답률</span></th></tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+        <p class="muted small" id="history-empty">还没有记录，去学几个词吧。<span class="kr">기록이 없습니다. 단어를 학습해 보세요.</span></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>韩中单词卡 <span class="kr">한중 단어 카드</span> · 纯前端实现 · 数据保存在本机</span>
+  </footer>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
