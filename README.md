@@ -62,7 +62,10 @@ npx serve .
 然后浏览器打开 <http://localhost:8000> 。
 그런 다음 브라우저에서 <http://localhost:8000> 을 엽니다.
 
-**方法三（在线）**：如果仓库开启了 GitHub Pages，也可以直接访问 Pages 地址（见仓库 Settings → Pages）。
+**方法三（在线预览）**：仓库已开启 GitHub Pages，可以直接打开
+<https://xisn727.github.io/kr-cn-wordcard/> 试用。
+
+GitHub Pages 주소: <https://xisn727.github.io/kr-cn-wordcard/> (설정 → Pages 에서 확인 가능)
 
 ---
 
